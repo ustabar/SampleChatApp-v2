@@ -183,5 +183,8 @@ Promptları aşağıdaki sırayla uygulayın:
 
 ## Türkçe prompt dosyaları
 
+- `.github/prompts/01-mono-repo.tr.prompt.md`
+- `.github/prompts/02-frontend.tr.prompt.md`
+- `.github/prompts/03-backend-with-ollama.tr.prompt.md`
 - `.github/prompts/04-run-and-update.tr.prompt.md`
 - `.github/prompts/05-next-enhancements.tr.prompt.md`
