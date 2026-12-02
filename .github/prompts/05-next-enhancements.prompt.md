@@ -22,7 +22,27 @@ PRIORITY ENHANCEMENTS:
      - Reload page -> messages preserved.
      - Clear history -> UI and storage both reset.
 
-2) RAG integration
+2) Turkish system prompt + correct AI identity + anti-hallucination policy
+   - Scope:
+     - Define a stable system message in Turkish.
+     - Enforce correct assistant identity and "do not fabricate facts" behavior.
+   - Implementation approach:
+     - Add a centralized system prompt template in backend config.
+     - Include rules such as:
+       - "State uncertainty explicitly when not sure."
+       - "Do not invent sources, names, or technical facts."
+       - "If data is missing, ask clarifying question instead of guessing."
+     - Add optional response metadata flag for confidence/uncertainty.
+   - API changes:
+     - Ensure `/api/chat` always prepends this system message before user messages.
+     - (Optional) expose policy version in response metadata.
+   - UI changes:
+     - Show a subtle disclaimer: "Responses may be uncertain; verify critical details."
+   - Validation:
+     - Adversarial prompts should not produce fabricated references.
+     - Unknown-topic prompts should return explicit uncertainty.
+
+3) RAG integration
    - Scope:
      - Retrieve relevant chunks from local/company documents and ground answers.
    - Implementation approach:
@@ -38,7 +58,7 @@ PRIORITY ENHANCEMENTS:
    - Validation:
      - Ask document-specific questions and verify cited chunks.
 
-3) Streaming responses
+4) Streaming responses
    - Scope:
      - Render tokens incrementally for better UX.
    - Implementation:
@@ -46,7 +66,7 @@ PRIORITY ENHANCEMENTS:
    - Validation:
      - User sees partial response before completion.
 
-4) Multi-model runtime switch
+5) Multi-model runtime switch
    - Scope:
      - Allow choosing model from UI without editing `.env`.
    - Implementation:
@@ -55,20 +75,20 @@ PRIORITY ENHANCEMENTS:
    - Validation:
      - Switch model and confirm response `model` changes.
 
-5) Observability and safety
+6) Observability and safety
    - Scope:
      - Structured logs, request IDs, latency metrics, error counters.
      - Basic prompt/content guardrails for unsafe output.
    - Validation:
      - Log traces for each request and measurable latency histogram.
 
-6) Auth and tenant boundaries (for shared use)
+7) Auth and tenant boundaries (for shared use)
    - Scope:
      - Add authentication and isolate user histories/doc indexes.
    - Validation:
      - User A cannot see User B history or indexed content.
 
-7) Automated tests and CI
+8) Automated tests and CI
    - Scope:
      - API contract tests, UI smoke tests, fallback behavior tests.
    - Validation:
