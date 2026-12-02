@@ -1,5 +1,7 @@
 # Minimal Monorepo Chat Demo
 
+Turkish version: [`README.tr.md`](./README.tr.md)
+
 This project is a guided demonstration of using GitHub Copilot and prompt-driven workflows to build a working chat bot application from an existing chat UI reference image (`chat.png`). The goal is to show how a sequence of prompts can generate and evolve a full-stack chat app from scaffold to frontend and backend behavior.
 
 ![Sample Chat UI](./chat.png)
