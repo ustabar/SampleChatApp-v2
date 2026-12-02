@@ -163,10 +163,16 @@ Frontend (`frontend/package.json`):
 cp backend/.env.example backend/.env
 ```
 
+PowerShell equivalent:
+
+```powershell
+Copy-Item .\backend\.env.example .\backend\.env
+```
+
 2. Available backend variables:
 
 - `PORT` (default: `3001`)
-- `OLLAMA_URL` (default: `http://localhost:11434/api/chat`)
+- `OLLAMA_URL` (default: `http://localhost:11434/api/chat`; if localhost/IPv6 issues occur use `http://127.0.0.1:11434/api/chat`)
 - `OLLAMA_MODEL` (default: `gemma2:2b`)
 - `OLLAMA_TIMEOUT_MS` (default: `25000`)
 - `FIXED_RESPONSE` (default: `merhaba nasılsınız?`)
@@ -196,7 +202,7 @@ npm run dev
 Chat flow:
 
 - Frontend sends `POST /api/chat` to backend.
-- Backend returns a simple echo response.
+- Backend returns rule, ollama, or fallback response based on runtime conditions.
 
 ## Prompt Execution Order
 
@@ -234,3 +240,29 @@ Adds Ollama integration to the backend.
 - `backend/src/index.js` is updated so the `POST /api/chat` endpoint forwards requests to Ollama at `http://localhost:11434/api/chat` (model: `gemma2:2b`).
 - The message `"merhaba"` always returns the fixed response: `"merhaba nasılsınız?"`.
 - If Ollama is unavailable, the same fixed response is used as fallback and the app does not crash.
+
+### Step 4. `.github/prompts/04-run-and-update.prompt.md`
+
+Documents the operational runbook with command-by-command explanations:
+
+- Pull or update selected Ollama model.
+- Update `backend/.env` model setting.
+- Restart backend to apply environment changes.
+- Validate health and chat response model/source fields.
+
+### Step 5. `.github/prompts/05-next-enhancements.prompt.md`
+
+Provides concrete next-iteration roadmap items, including:
+
+- Persistent chat history
+- RAG integration with citations
+- Streaming responses
+- Multi-model runtime switching
+- Observability, auth isolation, and CI quality gates
+
+## Turkish Prompt Variants
+
+Turkish versions are included for operational and roadmap prompts:
+
+- `.github/prompts/04-run-and-update.tr.prompt.md`
+- `.github/prompts/05-next-enhancements.tr.prompt.md`
